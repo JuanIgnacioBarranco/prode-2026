@@ -1,0 +1,12 @@
+{
+  "name": "prode-2026",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Predicción estadística del Mundial 2026 (Monte Carlo Elo + Dixon-Coles)",
+  "scripts": {
+    "test": "node --test",
+    "sim": "node sim.js",
+    "reporte": "node reporte.js"
+  }
+}

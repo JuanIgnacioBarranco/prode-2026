@@ -1,0 +1,98 @@
+/* ===== Reset & base ===== */
+:root { color-scheme: light; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI',system-ui,-apple-system,sans-serif; color:#0f172a; background:#f8fafc; font-size:12px; line-height:1.45; }
+
+/* ===== Header ===== */
+.hd { background:linear-gradient(150deg,#1e1b4b,#4c1d95 55%,#6d28d9); color:#fff; padding:18px 16px; }
+.hd h1 { font-size:22px; font-weight:800; }
+.hd .sub { color:#ddd6fe; font-size:13px; margin-top:4px; }
+
+/* ===== Controls bar ===== */
+.controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:12px 16px; background:#fff; border-bottom:1px solid #e2e8f0; }
+.controls button, .controls .btn, .controls select { font:inherit; padding:6px 12px; border:1px solid #cbd5e1; border-radius:8px; background:#fff; cursor:pointer; }
+.controls .btn { display:inline-block; }
+
+/* ===== Progress bar ===== */
+.progress { height:6px; background:#e2e8f0; }
+.bar-fill { height:100%; width:0; background:linear-gradient(90deg,#7c3aed,#c084fc); transition:width .15s; }
+
+/* ===== Layout ===== */
+.layout { display:grid; grid-template-columns:340px 1fr; gap:16px; padding:16px; align-items:start; }
+@media (max-width:880px) { .layout { grid-template-columns:1fr; } }
+
+/* ===== Editor panel ===== */
+.editor { position:sticky; top:8px; max-height:calc(100vh - 24px); overflow:auto; background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:10px; }
+.ed-help { font-size:11px; color:#64748b; margin-bottom:8px; }
+.ed-group { border-bottom:1px solid #f1f5f9; padding:4px 0; }
+.ed-group summary { cursor:pointer; font-weight:700; color:#4c1d95; padding:4px 0; }
+.ed-row { display:flex; align-items:center; gap:6px; font-size:12px; padding:3px 0; }
+.ed-row .ed-t { flex:1; }
+.ed-row input { width:38px; text-align:center; padding:3px; border:1px solid #cbd5e1; border-radius:6px; }
+.ed-clear { border:none; background:none; color:#94a3b8; cursor:pointer; font-size:14px; }
+
+/* ===== Dashboard ===== */
+.dashboard .card { background:#fff; }
+
+/* ===== Ported from mundial2026.html <style> ===== */
+
+/* Card */
+.card { border:1px solid #e2e8f0; border-radius:14px; padding:11px 11px 6px; margin-bottom:16px; box-shadow:0 1px 3px rgba(15,23,42,.05); }
+
+/* Group header badges */
+.gh { font-size:18px; font-weight:800; color:#fff; background:linear-gradient(90deg,#7c3aed,#a855f7); display:inline-block; padding:3px 14px; border-radius:8px; margin-bottom:6px; }
+.kh { font-size:16px; color:#fff; background:linear-gradient(90deg,#4c1d95,#7c3aed); display:inline-block; padding:4px 14px; border-radius:8px; text-transform:none; letter-spacing:0; margin-bottom:9px; }
+
+/* Note */
+.note { font-size:11px; color:#64748b; font-style:italic; margin-bottom:8px; }
+
+/* Standings table */
+table.st { width:100%; border-collapse:collapse; font-size:11.5px; margin-bottom:9px; }
+table.st th { text-align:left; color:#94a3b8; font-size:9.5px; text-transform:uppercase; letter-spacing:.4px; padding:2px 4px; border-bottom:1px solid #e2e8f0; }
+table.st td { padding:4px 4px; border-bottom:1px solid #f1f5f9; }
+table.st td.el { color:#94a3b8; font-variant-numeric:tabular-nums; }
+table.st td.ad { font-weight:700; font-variant-numeric:tabular-nums; text-align:right; }
+table.st td.tg { font-size:9.5px; text-align:right; color:#64748b; }
+tr.qy td { background:#f0fdf4; } tr.qy td.tg { color:#16a34a; font-weight:700; }
+tr.q3 td { background:#fffbeb; } tr.q3 td.tg { color:#d97706; }
+tr.qn td { opacity:.6; }
+
+/* Match header labels */
+.mh { font-size:10px; font-weight:700; color:#7c3aed; text-transform:uppercase; letter-spacing:.5px; margin:4px 0 6px; }
+
+/* Match row */
+.m { margin-bottom:9px; padding-bottom:7px; border-bottom:1px dashed #eef2f7; }
+.m:last-child { border-bottom:none; }
+
+/* Team row */
+.tr { display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; }
+.tn { flex:1; } .tn.l { text-align:right; } .tn.r { text-align:left; }
+.tn.w { font-weight:800; color:#16a34a; }
+
+/* Score */
+.sc { font-weight:800; font-size:15px; background:#0f172a; color:#fff; border-radius:7px; padding:2px 9px; font-variant-numeric:tabular-nums; }
+
+/* Probability bars */
+.bar { display:flex; height:6px; border-radius:4px; overflow:hidden; margin:5px 0 2px; } .bar i { display:block; }
+.bar2 { display:flex; height:6px; border-radius:4px; overflow:hidden; margin:5px 0 2px; } .bar2 i { display:block; }
+.cap { display:flex; justify-content:space-between; font-size:9px; color:#94a3b8; }
+
+/* xG / context */
+.xg { font-size:9px; color:#94a3b8; text-align:center; margin-top:3px; font-variant-numeric:tabular-nums; }
+.koc { font-size:11px; color:#334155; margin-top:3px; }
+
+/* Top-N ranking row */
+.tl { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+.tl .rk { width:18px; height:18px; border-radius:50%; background:#7c3aed; color:#fff; font-size:10px; font-weight:700; display:flex; align-items:center; justify-content:center; flex:0 0 auto; }
+.tl .tnm { font-size:12.5px; font-weight:700; flex:0 0 39%; }
+.tl .tbar { flex:1; height:9px; background:#f1f5f9; border-radius:5px; overflow:hidden; } .tl .tbar i { display:block; height:100%; background:linear-gradient(90deg,#7c3aed,#c084fc); }
+.tl .tp { font-size:12px; font-weight:800; color:#4c1d95; width:42px; text-align:right; font-variant-numeric:tabular-nums; }
+
+/* Footer & flag */
+.foot { font-size:10px; color:#94a3b8; line-height:1.6; margin-top:12px; }
+b { color:inherit; }
+.fl { width:19px; height:auto; vertical-align:-3px; border-radius:2.5px; box-shadow:0 0 0 .5px rgba(0,0,0,.18); margin:0 1px; }
+
+/* Model vs market header */
+.mvmh { display:flex; gap:4px; font-size:9px; color:#94a3b8; font-weight:700; text-transform:uppercase; letter-spacing:.4px; margin-bottom:4px; padding-left:calc(39% + 8px); }
+.mvmh span { width:42px; text-align:right; }

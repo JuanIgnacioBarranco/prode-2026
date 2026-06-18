@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mundial 2026 — Predicción en vivo</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hd">
+  <h1>Mundial 2026 · Predicción en vivo</h1>
+  <p class="sub">Cargá resultados full-time y el modelo recalibra y re-simula el torneo.</p>
+</header>
+<section class="controls">
+  <label>Simulaciones:
+    <select id="sel-n">
+      <option value="50000" selected>50.000 (rápido)</option>
+      <option value="200000">200.000 (alta precisión)</option>
+    </select>
+  </label>
+  <button id="btn-export" type="button">Exportar JSON</button>
+  <label class="btn" for="file-import">Importar JSON</label>
+  <input id="file-import" type="file" accept="application/json" hidden>
+  <button id="btn-reset" type="button">Reset a la semilla</button>
+</section>
+<div id="progress" class="progress" hidden><div id="bar" class="bar-fill"></div></div>
+<main class="layout">
+  <aside id="editor" class="editor"></aside>
+  <section id="dashboard" class="dashboard"></section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
