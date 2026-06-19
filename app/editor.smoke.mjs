@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { groupPairings, determinedKOMatches } from './editor.js';
+import { groupPairings, determinedKOMatches, editorSignature } from './editor.js';
 import { groups } from '../data/teams.js';
 
 // Basic: 6 pairings per group
@@ -27,5 +27,33 @@ assert.ok(koMatches[0].round === 'R32', 'primer cruce debe ser R32');
 // must produce identical output (no random reordering between renders).
 const koMatches2 = determinedKOMatches(fullResults);
 assert.deepEqual(koMatches, koMatches2, 'bracket debe ser determinístico entre llamadas');
+
+// ── editorSignature: gates whether the editor must structurally re-render ────────
+// Bug fixed: a full innerHTML rebuild on every input change collapsed open <details>
+// and dropped focus. The signature lets app.js re-render ONLY when the editor's
+// structure (the determined KO section) actually changes.
+
+// Empty / no determined KO ⇒ empty signature.
+const emptySig = editorSignature({ played: [], ko: [] });
+assert.equal(emptySig, editorSignature({ played: [], ko: [] }), 'firma estable para estado vacío');
+
+// Loading a group result while groups are still incomplete must NOT change the
+// signature → no re-render → open groups and focus are preserved while typing.
+const partial = { played: [{ group: 'A', home: groups['A'][0], away: groups['A'][1], hs: 1, as: 0 }], ko: [] };
+assert.equal(editorSignature(partial), emptySig, 'cargar un grupo incompleto no cambia la firma estructural');
+
+// Completing all 12 groups reveals the KO section ⇒ signature changes (re-render once).
+const completeSig = editorSignature(fullResults);
+assert.notEqual(completeSig, emptySig, 'completar todos los grupos cambia la firma (aparece la fase KO)');
+assert.equal(editorSignature(fullResults), completeSig, 'firma determinística entre llamadas');
+
+// Setting every R32 winner reveals R16 ⇒ signature grows (re-render to show next round).
+const r32Winners = determinedKOMatches(fullResults)
+  .filter(k => k.round === 'R32')
+  .map(k => ({ round: 'R32', a: k.a, b: k.b, winner: k.a }));
+const withR16 = { played: fullPlayed, ko: r32Winners };
+const sigR16 = editorSignature(withR16);
+assert.ok(sigR16.includes('R16'), 'fijar todos los ganadores de R32 revela R16 en la firma');
+assert.notEqual(sigR16, completeSig, 'revelar una ronda nueva cambia la firma');
 
 console.log('editor smoke OK');

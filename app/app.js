@@ -1,5 +1,5 @@
 import { createStore } from './store.js';
-import { renderEditor, bindEditor } from './editor.js';
+import { renderEditor, bindEditor, editorSignature } from './editor.js';
 import { renderTitleRace, renderModelVsMarket, renderGroups, renderBracket, renderCalibration } from './render.js';
 import * as m from '../model.js';
 
@@ -43,9 +43,30 @@ function recompute() {
 let debounceTimer = null;
 function onChange() { clearTimeout(debounceTimer); debounceTimer = setTimeout(recompute, 300); }
 
+let editorSig = '';
+
+// Rebuilds the editor DOM, preserving which <details> the user had open so a
+// structural re-render (KO section appears, a KO round is revealed) doesn't
+// collapse their place. Newly revealed sections keep their default open state.
 function mountEditor() {
+  const wasOpen = {};
+  $('editor').querySelectorAll('details[data-key]').forEach(d => { wasOpen[d.dataset.key] = d.open; });
+
   $('editor').innerHTML = renderEditor(store);
-  bindEditor($('editor'), store, () => { mountEditor(); onChange(); });
+  $('editor').querySelectorAll('details[data-key]').forEach(d => {
+    if (d.dataset.key in wasOpen) d.open = wasOpen[d.dataset.key];
+  });
+
+  editorSig = editorSignature(store.state);
+  bindEditor($('editor'), store, onEditorChange);
+}
+
+// Called after every editor mutation. Only re-render when the editor's structure
+// actually changed (a section/round appeared or disappeared); otherwise leave the
+// DOM untouched so open groups and input focus survive while loading scores.
+function onEditorChange() {
+  if (editorSignature(store.state) !== editorSig) mountEditor();
+  onChange();
 }
 
 $('sel-n').value = String(store.state.N);

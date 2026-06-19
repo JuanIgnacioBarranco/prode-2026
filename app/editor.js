@@ -23,6 +23,16 @@ export function determinedKOMatches(results) {
 }
 
 /**
+ * A stable string capturing the editor's *structural* shape: which KO matches are
+ * currently determined (section present, which rounds revealed). app.js re-renders
+ * the editor only when this string changes, so editing a group/score that doesn't
+ * reveal a new section keeps open <details> and input focus intact while typing.
+ */
+export function editorSignature(state) {
+  return determinedKOMatches(state).map(k => `${k.round}|${k.a}|${k.b}`).join('\n');
+}
+
+/**
  * Returns an HTML string for the editor panel.
  * Renders group <details> sections with score inputs and, when all groups are
  * complete, a KO section with winner <select> + score inputs per match.
@@ -44,7 +54,7 @@ export function renderEditor(store) {
         <button class="ed-clear" type="button">×</button>
       </div>`;
     }).join('');
-    return `<details class="ed-group"><summary>Grupo ${g}</summary>${rows}</details>`;
+    return `<details class="ed-group" data-key="g:${g}"><summary>Grupo ${g}</summary>${rows}</details>`;
   }).join('');
 
   const koMatches = determinedKOMatches(store.state);
@@ -68,7 +78,7 @@ export function renderEditor(store) {
         <button class="ed-ko-clear" type="button">×</button>
       </div>`;
     }).join('');
-    koSection = `<details class="ed-ko" open><summary>Fase eliminatoria</summary>${koRows}</details>`;
+    koSection = `<details class="ed-ko" data-key="ko" open><summary>Fase eliminatoria</summary>${koRows}</details>`;
   }
 
   return `<div class="ed-help">Cargá solo marcadores de partidos terminados (tiempo completo).</div>${groupSections}${koSection}`;
